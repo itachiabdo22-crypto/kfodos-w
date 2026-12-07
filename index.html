@@ -1,0 +1,1320 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d2b">
+<title>RANIA — My Eternal Love</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff9bc9;
+  --pink2:#ffd1e8;
+  --purple:#a98bff;
+  --dark:#10091f;
+  --glass:rgba(255,255,255,.09);
+  --border:rgba(255,255,255,.17);
+  --gold:#ffe3a8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--dark);
+  color:white;
+  overflow-x:hidden;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+button:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:4px;
+}
+
+.hidden{display:none!important}
+
+#stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.star{
+  position:absolute;
+  color:#fff;
+  opacity:.65;
+  animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.15;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.3)}
+}
+
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  background:
+    linear-gradient(135deg,rgba(15,7,30,.83),rgba(65,18,66,.75)),
+    url("cover.JPEG") center/cover;
+  transition:opacity 1s,visibility 1s;
+}
+
+.intro-content{max-width:650px}
+
+.intro-kicker{
+  color:var(--pink2);
+  letter-spacing:5px;
+  font-family:'Playfair Display',serif;
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+.intro-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(45px,10vw,85px);
+  color:#fff;
+  text-shadow:0 0 35px #ff83c9;
+  line-height:1.2;
+}
+
+.intro-arabic{
+  font-size:clamp(17px,4vw,23px);
+  color:#ffe2f0;
+  margin:20px 0 30px;
+}
+
+.primary-btn{
+  border:1px solid rgba(255,255,255,.4);
+  color:#32132b;
+  background:linear-gradient(135deg,#ffe1ef,#ff9bc9);
+  padding:14px 32px;
+  border-radius:40px;
+  font-size:16px;
+  font-weight:900;
+  box-shadow:0 0 30px rgba(255,133,195,.3);
+  transition:.3s;
+}
+
+.primary-btn:hover{transform:translateY(-4px);box-shadow:0 0 40px #ff83c9}
+
+#app{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  opacity:0;
+  transition:opacity 1.2s;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(17,9,31,.8);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  padding:12px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  color:var(--pink2);
+  letter-spacing:2px;
+  white-space:nowrap;
+}
+
+.header-actions{display:flex;gap:8px;align-items:center}
+
+.small-btn{
+  background:var(--glass);
+  border:1px solid var(--border);
+  color:white;
+  padding:9px 13px;
+  border-radius:25px;
+  font-size:12px;
+}
+
+nav{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:14px 10px;
+  background:rgba(20,10,35,.65);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+nav button{
+  background:transparent;
+  color:#e9d8f3;
+  border:1px solid transparent;
+  border-radius:25px;
+  padding:7px 13px;
+  font-size:12px;
+  transition:.25s;
+}
+
+nav button:hover,nav button.active{
+  background:rgba(255,155,201,.15);
+  color:#ffd3e8;
+  border-color:rgba(255,155,201,.4);
+}
+
+main{max-width:1150px;margin:auto;padding:25px 18px 80px}
+
+.world{
+  display:none;
+  animation:appear .65s ease;
+}
+
+.world.active{display:block}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+  min-height:490px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:30px;
+  padding:35px 20px;
+  overflow:hidden;
+  position:relative;
+  background:
+    linear-gradient(180deg,rgba(17,8,31,.25),rgba(17,8,31,.85)),
+    url("cover.JPEG") center/cover;
+  border:1px solid var(--border);
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,9vw,82px);
+  color:#fff0f8;
+  text-shadow:0 0 30px #f58ac3;
+  line-height:1.3;
+}
+
+.hero p{
+  max-width:650px;
+  color:#ffe6f3;
+  line-height:2.2;
+  font-size:16px;
+  margin:15px auto 25px;
+}
+
+.hero-tag{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+.kitty-float{
+  width:125px;
+  height:145px;
+  object-fit:contain;
+  margin:12px;
+  filter:drop-shadow(0 8px 15px rgba(255,128,195,.3));
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-14px) rotate(3deg)}
+}
+
+.world-title{
+  text-align:center;
+  margin:25px 0 30px;
+}
+
+.world-title small{
+  color:var(--pink);
+  letter-spacing:3px;
+  font-family:'Playfair Display',serif;
+}
+
+.world-title h2{
+  font-size:clamp(27px,6vw,42px);
+  color:#ffe0ef;
+  margin:8px 0;
+}
+
+.world-title p{
+  color:#cbbbd8;
+  line-height:2;
+  font-size:14px;
+}
+
+.glass{
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  border-radius:25px;
+  padding:25px;
+  box-shadow:0 15px 45px rgba(0,0,0,.15);
+}
+
+.story{
+  font-size:16px;
+  line-height:2.5;
+  color:#f6eaf5;
+  text-align:center;
+}
+
+.story strong{color:var(--pink2)}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
+  margin-top:22px;
+}
+
+.card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:20px;
+  text-align:center;
+  transition:.3s;
+}
+
+.card:hover{transform:translateY(-6px);border-color:#ffadd4}
+
+.card h3{color:#ffd4e9;margin:8px 0}
+
+.card p{font-size:13px;color:#d9cce4;line-height:2}
+
+.card .emoji{font-size:35px}
+
+.scene{
+  min-height:300px;
+  border-radius:28px;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background-position:center;
+  background-size:cover;
+  border:1px solid var(--border);
+  overflow:hidden;
+  position:relative;
+}
+
+.scene:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(12,7,25,.3),rgba(12,7,25,.8));
+}
+
+.scene>*{position:relative;z-index:1}
+
+.scene h2{font-size:35px;color:#ffe0ef}
+.scene p{max-width:650px;line-height:2.3;color:#fff0f7;margin:12px auto}
+
+.forest{background-image:url("forest.JPEG")}
+.library{background-image:url("library.JPEG")}
+.island{background-image:url("island.JPEG")}
+.stars-bg{background-image:url("stars.JPEG")}
+.castle{background-image:url("castle.JPEG")}
+
+.letter{
+  background:linear-gradient(145deg,rgba(255,222,239,.13),rgba(173,124,255,.1));
+  border:1px solid rgba(255,204,232,.3);
+  border-radius:25px;
+  padding:30px 23px;
+  line-height:2.6;
+  color:#fff0f7;
+  font-size:15px;
+  white-space:normal;
+}
+
+.letter h3{
+  color:var(--gold);
+  text-align:center;
+  margin-bottom:20px;
+  font-size:25px;
+}
+
+.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;
+  margin-top:20px;
+}
+
+.memory{
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.memory img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  display:block;
+  background:rgba(255,255,255,.05);
+}
+
+.memory p{
+  padding:12px;
+  text-align:center;
+  color:#ffe1ef;
+  font-size:13px;
+}
+
+.kitty-gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:25px;
+}
+
+.kitty-item{
+  min-height:170px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle,rgba(255,163,208,.13),transparent 70%);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;
+}
+
+.kitty-item img{
+  max-width:100%;
+  width:150px;
+  height:155px;
+  object-fit:contain;
+  filter:drop-shadow(0 8px 12px rgba(255,144,204,.25));
+}
+
+.action{
+  display:inline-block;
+  margin:12px 5px 0;
+  background:linear-gradient(135deg,#ffb5d7,#d8b8ff);
+  color:#29142e;
+  border:0;
+  border-radius:30px;
+  padding:12px 23px;
+  font-weight:900;
+  font-size:14px;
+}
+
+.action.secondary{
+  color:#fff;
+  background:rgba(255,255,255,.1);
+  border:1px solid var(--border);
+}
+
+.result{
+  color:var(--gold);
+  text-align:center;
+  font-size:17px;
+  line-height:2;
+  margin:18px 0;
+  min-height:35px;
+}
+
+.question{
+  font-size:19px;
+  color:#ffe0ef;
+  text-align:center;
+  margin:20px 0;
+}
+
+.answer-list{
+  display:grid;
+  gap:10px;
+  max-width:520px;
+  margin:auto;
+}
+
+.answer-list button{
+  padding:13px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.08);
+  color:white;
+  border-radius:15px;
+  font-size:14px;
+}
+
+.answer-list button:hover{background:rgba(255,155,201,.2)}
+
+.progress{
+  height:5px;
+  background:rgba(255,255,255,.1);
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:30px;
+}
+
+.progress span{
+  display:block;
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,#ff9bc9,#bba0ff);
+  transition:.5s;
+}
+
+footer{
+  text-align:center;
+  padding:35px 15px;
+  color:#b9a9c9;
+  font-size:12px;
+  line-height:2.2;
+}
+
+#toast{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:#ffe0ef;
+  color:#35172e;
+  border-radius:25px;
+  padding:12px 22px;
+  z-index:150;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  text-align:center;
+  width:max-content;
+  max-width:90%;
+  font-size:13px;
+}
+
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+#diagnostics{
+  margin:25px auto;
+  padding:15px;
+  border-radius:15px;
+  background:rgba(0,0,0,.2);
+  color:#cbbbd8;
+  font-size:12px;
+  line-height:2;
+}
+
+#diagnostics summary{cursor:pointer;color:var(--pink2)}
+
+.diagnostic-item{border-bottom:1px solid rgba(255,255,255,.08);padding:4px}
+
+@media(max-width:600px){
+  header{padding:10px 12px}
+  .logo{font-size:17px}
+  .small-btn{padding:8px 10px;font-size:11px}
+  main{padding:17px 12px 60px}
+  .hero{min-height:430px}
+  .glass{padding:19px}
+  .kitty-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kitty-item img{width:125px;height:140px}
+  .scene{min-height:270px;padding:20px}
+  .scene h2{font-size:28px}
+  nav{gap:4px;padding:10px 5px}
+  nav button{font-size:11px;padding:7px 9px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<section id="intro">
+  <div class="intro-content">
+    <div class="intro-kicker">A WORLD CREATED FOR ONE SOUL</div>
+    <h1 class="intro-title">RANIA</h1>
+    <p class="intro-arabic">
+      هناك عوالم كثيرة في هذا الكون، لكنني أردت أن أصنع لك عالماً لا يشبه أي عالم...
+      عالماً يحمل اسمك أنتِ.
+    </p>
+    <button class="primary-btn" onclick="enterWorld()">افتحي عالمكِ السري ✨</button>
+    <p style="font-size:11px;color:#e9c9df;margin-top:18px">A little universe, made with love.</p>
+  </div>
+</section>
+
+<div id="app">
+
+<header>
+  <div class="logo">RANIA ♡</div>
+  <div class="header-actions">
+    <button class="small-btn" id="musicButton" onclick="toggleMusic()">♫ تشغيل الموسيقى</button>
+    <button class="small-btn" onclick="showToast('هذا العالم كُتب باسم رانيا وحدها ♡')">♡</button>
+  </div>
+</header>
+
+<nav id="navigation">
+  <button class="active" onclick="goTo(0)">البداية</button>
+  <button onclick="goTo(1)">حديقة الورد</button>
+  <button onclick="goTo(2)">عالم كيتي</button>
+  <button onclick="goTo(3)">المكتبة</button>
+  <button onclick="goTo(4)">الجزيرة</button>
+  <button onclick="goTo(5)">القمر</button>
+  <button onclick="goTo(6)">النجوم</button>
+  <button onclick="goTo(7)">الذكريات</button>
+  <button onclick="goTo(8)">الأسرار</button>
+  <button onclick="goTo(9)">اللعبة</button>
+  <button onclick="goTo(10)">المفاجأة</button>
+  <button onclick="goTo(11)">الرسالة</button>
+</nav>
+
+<main>
+
+<!-- WORLD 1 -->
+<section class="world active" id="world0">
+  <div class="hero">
+    <div class="hero-tag">WELCOME TO YOUR UNIVERSE</div>
+    <h1>رانيا...</h1>
+    <p>
+      لو كان بإمكاني أن أهديكِ شيئاً من هذا الكون،
+      لما اخترت نجمة ولا قمراً ولا قصراً...
+      بل أهديتكِ مكاناً تستطيعين فيه رؤية نفسكِ
+      كما أراكِ أنا: شخصاً لا يتكرر.
+    </p>
+    <img class="kitty-float" src="Kitty1.png" alt="Hello Kitty" onerror="imageError(this)">
+    <button class="action" onclick="goTo(1)">ابدئي الرحلة ♡</button>
+  </div>
+
+  <div class="world-title">
+    <small>THE REASON</small>
+    <h2>لماذا صنعت هذا العالم؟</h2>
+    <p>لأن بعض الأشخاص يستحقون أكثر من مجرد كلمات عابرة.</p>
+  </div>
+
+  <div class="glass story">
+    رانيا، أردت أن يكون لكِ مكان صغير في هذا العالم الرقمي،
+    مكان لا يشبه المواقع المعتادة، ولا يحمل كلاماً منسوخاً بلا روح.
+    أردت أن أجمع فيه بعضاً من الخيال والجمال والحنان،
+    وأن أترك لكِ بين صفحاته رسالة تقول إن وجودكِ يعني الكثير.
+    <br><br>
+    كل باب هنا يخفي حكاية، وكل نجمة تذكّرني بأن الأشياء الجميلة
+    لا تحتاج دائماً إلى تفسير... يكفي أن نشعر بها.
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="emoji">🌹</div><h3>حديقة الورد</h3><p>مكان لكل كلمة جميلة تستحقين سماعها.</p></div>
+    <div class="card"><div class="emoji">🎀</div><h3>عالم كيتي</h3><p>عالم لطيف مليء بالألوان والمفاجآت.</p></div>
+    <div class="card"><div class="emoji">🌙</div><h3>قصر القمر</h3><p>حكاية عن الجمال الذي لا ينطفئ.</p></div>
+  </div>
+</section>
+
+<!-- WORLD 2 -->
+<section class="world" id="world1">
+  <div class="scene forest">
+    <h2>حديقة رانيا السرية 🌹</h2>
+    <p>في هذه الحديقة لا تذبل الورود، لأن كل زهرة تحمل كلمة جميلة قيلت من القلب.</p>
+    <img src="Kitty2.png" class="kitty-float" alt="Hello Kitty" onerror="imageError(this)">
+    <button class="action" onclick="showRose()">ازرعي زهرة جديدة</button>
+    <div class="result" id="roseResult"></div>
+  </div>
+
+  <div class="world-title">
+    <small>THE GARDEN OF LOVE</small>
+    <h2>أشياء أتمنى أن تعرفيها</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="emoji">🌷</div><h3>أنتِ مميزة</h3><p>ليس لأن العالم يقول ذلك، بل لأن لكل إنسان مكانته التي لا تشبه أحداً.</p></div>
+    <div class="card"><div class="emoji">🦋</div><h3>أنتِ تستحقين الفرح</h3><p>أتمنى أن تجد السعادة طريقها إليكِ حتى في الأيام العادية.</p></div>
+    <div class="card"><div class="emoji">💗</div><h3>كوني كما أنتِ</h3><p>لا تتخلي عن الأشياء الجميلة التي تجعلكِ أنتِ.</p></div>
+  </div>
+</section>
+
+<!-- WORLD 3 -->
+<section class="world" id="world2">
+  <div class="scene" style="background:linear-gradient(135deg,#572c65,#a64f8b,#eaa4c7)">
+    <div class="hero-tag">HELLO KITTY WORLD</div>
+    <h2>عالم اللطافة 🎀</h2>
+    <p>لأن هذا العالم يحتاج إلى القليل من اللون الوردي والكثير من الدلال.</p>
+    <img src="Kitty3.png" class="kitty-float" alt="Kitty" onerror="imageError(this)">
+    <img src="Kitty4.png" class="kitty-float" alt="Kitty" onerror="imageError(this)">
+  </div>
+
+  <div class="world-title">
+    <small>MADE OF PINK & MAGIC</small>
+    <h2>أصدقاء عالم رانيا</h2>
+    <p>ثماني شخصيات صغيرة تضيف لمسة من السحر إلى عالمكِ.</p>
+  </div>
+
+  <div class="kitty-gallery">
+    <div class="kitty-item"><img src="Kitty1.png" alt="Kitty 1" onerror="imageError(this)"></div>
+    <div class="kitty-item"><img src="Kitty2.png" alt="Kitty 2" onerror="imageError(this)"></div>
+    <div class="kitty-item"><img src="Kitty3.png" alt="Kitty 3" onerror="imageError(this)"></div>
+    <div class="kitty-item"><img src="Kitty4.png" alt="Kitty 4" onerror="imageError(this)"></div>
+    <div class="kitty-item"><img src="Kitty5.png" alt="Kitty 5" onerror="imageError(this)"></div>
+    <div class="kitty-item"><img src="Kitty6.png" alt="Kitty 6" onerror="imageError(this)"></div>
+    <div class="kitty-item"><img src="Kitty7.png" alt="Kitty 7" onerror="imageError(this)"></div>
+    <div class="kitty-item"><img src="Kitty8.png" alt="Kitty 8" onerror="imageError(this)"></div>
+  </div>
+
+  <div class="glass story" style="margin-top:22px">
+    🎀 رسالة من عالم كيتي: لا تنسي أن تبتسمي، وأن تدللي نفسكِ،
+    وأن تمنحي قلبكِ بعض الراحة... فأنتِ تستحقين كل الأشياء اللطيفة.
+  </div>
+</section>
+
+<!-- WORLD 4 -->
+<section class="world" id="world3">
+  <div class="scene library">
+    <h2>مكتبة الكلمات التي لم تُنسَ 📖</h2>
+    <p>هناك كلمات لا نكتبها في الكتب، بل نحتفظ بها في القلب.</p>
+    <img src="Kitty5.png" class="kitty-float" alt="Kitty" onerror="imageError(this)">
+  </div>
+
+  <div class="world-title">
+    <small>THE SECRET LIBRARY</small>
+    <h2>ثلاث صفحات لكِ</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">📜</div>
+      <h3>الصفحة الأولى</h3>
+      <p>أحياناً لا يحتاج الإنسان إلى هدية كبيرة، بل إلى شخص يتذكره ويسأل عنه بصدق.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🕯️</div>
+      <h3>الصفحة الثانية</h3>
+      <p>أتمنى أن تكون أيامكِ القادمة أحنّ عليكِ من كل الأيام التي أتعبتكِ.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💌</div>
+      <h3>الصفحة الثالثة</h3>
+      <p>لو كان للامتنان شكل، لكان رسالة طويلة لا تكفيها كل صفحات هذه المكتبة.</p>
+    </div>
+  </div>
+
+  <div class="glass story" style="margin-top:20px">
+    ليس كل ما نشعر به نستطيع قوله في لحظته.
+    لذلك تركت لكِ هذه الصفحات، لتقرئيها متى أردتِ،
+    ولتتذكري أن هناك كلمات جميلة تنتظركِ دائماً.
+  </div>
+</section>
+
+<!-- WORLD 5 -->
+<section class="world" id="world4">
+  <div class="scene island">
+    <h2>جزيرة الأحلام 🏝️</h2>
+    <p>تخيلي مكاناً بعيداً عن الضجيج، لا توجد فيه إلا الراحة والبحر والسماء الهادئة.</p>
+    <img src="Kitty6.png" class="kitty-float" alt="Kitty" onerror="imageError(this)">
+  </div>
+
+  <div class="world-title">
+    <small>THE ISLAND OF DREAMS</small>
+    <h2>أمنيات صغيرة لكِ</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="emoji">🌊</div><h3>راحة البال</h3><p>أن تنامي وقلبكِ مطمئن، دون أن يحمل هموم الغد.</p></div>
+    <div class="card"><div class="emoji">🌸</div><h3>أيام جميلة</h3><p>أن تجدي في كل يوم سبباً صغيراً يجعلكِ سعيدة.</p></div>
+    <div class="card"><div class="emoji">🦢</div><h3>أحلام تتحقق</h3><p>أن تصلي إلى كل ما تتمنينه، خطوة بعد خطوة.</p></div>
+  </div>
+
+  <div class="glass story" style="margin-top:20px">
+    أتمنى لكِ حياة لا تضطرين فيها إلى إخفاء حزنكِ خلف ابتسامة،
+    ولا إلى تصغير أحلامكِ حتى تناسب توقعات الآخرين.
+    أتمنى أن تكوني دائماً حرة في أن تكوني نفسكِ.
+  </div>
+</section>
+
+<!-- WORLD 6 -->
+<section class="world" id="world5">
+  <div class="scene castle">
+    <h2>قصر القمر 🌙</h2>
+    <p>قصر بعيد، نوافذه من ضوء القمر، وحدائقه لا تعرف إلا الهدوء.</p>
+    <img src="Kitty7.png" class="kitty-float" alt="Kitty" onerror="imageError(this)">
+  </div>
+
+  <div class="world-title">
+    <small>THE MOON PALACE</small>
+    <h2>أنتِ تستحقين معاملة جميلة</h2>
+  </div>
+
+  <div class="glass story">
+    أتمنى ألا تجعلكِ الحياة تشكين في قيمتكِ أبداً.
+    لا تسمحي ليوم سيئ أن يقنعكِ بأنكِ أقل جمالاً،
+    ولا لكلمة قاسية أن تنسيكِ كم تستحقين من الاحترام والحنان.
+    <br><br>
+    كوني أميرة قصتكِ، لا تنتظري من أحد أن يمنحكِ الإذن لتكوني سعيدة.
+    فالحياة أقصر من أن نؤجل فيها فرحتنا إلى وقت لا نعرف متى يأتي.
+  </div>
+</section>
+
+<!-- WORLD 7 -->
+<section class="world" id="world6">
+  <div class="scene stars-bg">
+    <h2>سماء رانيا ✨</h2>
+    <p>كل نجمة هنا أمنية، وكل ضوء صغير تذكير بأن الليل لا يدوم إلى الأبد.</p>
+    <img src="Kitty8.png" class="kitty-float" alt="Kitty" onerror="imageError(this)">
+    <button class="action" onclick="makeWish()">اختاري نجمة وأمنيّة</button>
+    <div class="result" id="wishResult"></div>
+  </div>
+
+  <div class="world-title">
+    <small>YOUR OWN CONSTELLATION</small>
+    <h2>رسالة من السماء</h2>
+  </div>
+
+  <div class="glass story">
+    لو استطعت أن أكتب اسمكِ بين النجوم لفعلت،
+    ليس لأن النجوم تحتاج إلى اسم آخر،
+    بل لأن بعض الأسماء تستحق أن تُكتب في أماكن بعيدة عن النسيان.
+    <br><br>
+    وعندما تنظرين إلى السماء في ليلة هادئة،
+    تذكري أن العالم واسع جداً، وأن أمامكِ الكثير من اللحظات الجميلة
+    التي لم تعيشيها بعد.
+  </div>
+</section>
+
+<!-- WORLD 8 -->
+<section class="world" id="world7">
+  <div class="world-title">
+    <small>THE MEMORY GALLERY</small>
+    <h2>معرض الذكريات 📷</h2>
+    <p>أربع نوافذ صغيرة تحتفظ بصور من عالم الذكريات.</p>
+  </div>
+
+  <div class="memory-grid">
+    <div class="memory">
+      <img src="memory1.jpg" alt="ذكرى 1" onerror="imageError(this)">
+      <p>ذكرى جميلة ♡</p>
+    </div>
+    <div class="memory">
+      <img src="memory2.jpg" alt="ذكرى 2" onerror="imageError(this)">
+      <p>لحظة تستحق الاحتفاظ بها</p>
+    </div>
+    <div class="memory">
+      <img src="memory3.jpg" alt="ذكرى 3" onerror="imageError(this)">
+      <p>تفاصيل صغيرة ومعنى كبير</p>
+    </div>
+    <div class="memory">
+      <img src="memory4.jpg" alt="ذكرى 4" onerror="imageError(this)">
+      <p>صورة من صندوق الذكريات</p>
+    </div>
+  </div>
+
+  <div class="glass story" style="margin-top:22px">
+    الصور قد تحفظ شكلاً أو لحظة، لكنها لا تستطيع أن تحفظ الشعور كاملاً.
+    لذلك لا تجعلي الذكريات سجناً للماضي، بل اجعليها نافذة تذكركِ
+    بأنكِ عشتِ لحظات جميلة، وأن لحظات أجمل ما زالت تنتظركِ.
+  </div>
+</section>
+
+<!-- WORLD 9 -->
+<section class="world" id="world8">
+  <div class="scene" style="background:linear-gradient(135deg,#24123e,#7b3c75,#d17aab)">
+    <h2>صندوق الأسرار 🔐</h2>
+    <p>ثلاثة أسرار صغيرة، لا تفتحينها إلا إذا أردتِ اكتشاف ما وراءها.</p>
+  </div>
+
+  <div class="world-title">
+    <small>THREE LITTLE SECRETS</small>
+    <h2>افتحي الصناديق</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🎁</div>
+      <h3>السر الأول</h3>
+      <button class="action" onclick="revealSecret(0)">افتحي</button>
+      <p class="result" id="secret0"></p>
+    </div>
+    <div class="card">
+      <div class="emoji">💝</div>
+      <h3>السر الثاني</h3>
+      <button class="action" onclick="revealSecret(1)">افتحي</button>
+      <p class="result" id="secret1"></p>
+    </div>
+    <div class="card">
+      <div class="emoji">🗝️</div>
+      <h3>السر الثالث</h3>
+      <button class="action" onclick="revealSecret(2)">افتحي</button>
+      <p class="result" id="secret2"></p>
+    </div>
+  </div>
+</section>
+
+<!-- WORLD 10 -->
+<section class="world" id="world9">
+  <div class="world-title">
+    <small>A LITTLE GAME</small>
+    <h2>هل تعرفين رسالتكِ؟ 💗</h2>
+    <p>لعبة صغيرة، اختاري الإجابة التي تحبينها.</p>
+  </div>
+
+  <div class="glass">
+    <div class="question" id="questionText">ما الشيء الذي أتمنى لكِ دائماً؟</div>
+    <div class="answer-list" id="answers">
+      <button onclick="answerGame(0)">السعادة وراحة البال</button>
+      <button onclick="answerGame(1)">أيام مليئة بالقلق</button>
+      <button onclick="answerGame(2)">أن تتوقفي عن أحلامكِ</button>
+    </div>
+    <div class="result" id="gameResult"></div>
+    <div style="text-align:center">
+      <button class="action secondary" onclick="nextQuestion()">السؤال التالي</button>
+    </div>
+  </div>
+</section>
+
+<!-- WORLD 11 -->
+<section class="world" id="world10">
+  <div class="scene stars-bg">
+    <h2>مفاجأة رانيا 🎀</h2>
+    <p>هناك شيء صغير ينتظركِ في نهاية هذه الرحلة...</p>
+    <img src="Kitty2.png" class="kitty-float" alt="Kitty" onerror="imageError(this)">
+    <button class="action" onclick="openSurprise()">اكشفي المفاجأة</button>
+  </div>
+
+  <div class="glass" style="margin-top:22px;text-align:center">
+    <div class="result" id="surpriseResult">لم تُكشف المفاجأة بعد...</div>
+  </div>
+</section>
+
+<!-- WORLD 12 -->
+<section class="world" id="world11">
+  <div class="world-title">
+    <small>THE FINAL CHAPTER</small>
+    <h2>إلى رانيا... من القلب 💌</h2>
+    <p>وصلنا إلى آخر صفحة، لكن الكلمات الجميلة لا تنتهي هنا.</p>
+  </div>
+
+  <div class="letter">
+    <h3>إلى رانيا، صاحبة هذا العالم ♡</h3>
+
+    لا أعرف إن كانت الكلمات قادرة على وصف كل ما أريد قوله،
+    ولا أعرف إن كان بإمكان صفحة واحدة أن تحمل كل هذه المشاعر،
+    لكنني سأحاول أن أكتب لكِ شيئاً يشبه ما في قلبي.
+
+    <br><br>
+
+    رانيا، أريدكِ أن تعرفي أنكِ لستِ مجرد اسم مرّ في يوم عادي،
+    ولا مجرد شخص يمكن أن يُختصر في بضع كلمات.
+    هناك أشخاص يتركون أثراً جميلاً في تفاصيل الحياة،
+    يجعلون للأشياء الصغيرة معنى مختلفاً،
+    ويجعلون بعض اللحظات أكثر دفئاً لمجرد أنهم كانوا جزءاً منها.
+
+    <br><br>
+
+    عندما أفكر فيكِ، لا أريد أن أصفكِ بكلمات الجمال وحدها،
+    رغم أن الجمال يستحق أن يُقال عنه الكثير.
+    أريد أن أصف ذلك الشعور الذي يجعل وجود شخص ما مهماً،
+    ذلك الإحساس بأن هناك إنساناً تتمنى له الخير من أعماق قلبك،
+    وتريد أن تراه سعيداً، مرتاحاً، مطمئناً،
+    وأن تحقق أيامه القادمة ما عجزت الأيام الماضية عن تحقيقه.
+
+    <br><br>
+
+    أحب أن أتخيل لكِ حياة مليئة باللحظات التي تضحكين فيها دون سبب،
+    وأياماً تستيقظين فيها وأنتِ متحمسة لما ينتظركِ،
+    وأحلاماً تتحول أمام عينيكِ إلى حقيقة.
+    أتمنى ألا تضطري إلى إخفاء تعبكِ،
+    وألا تشعري يوماً بأن عليكِ أن تكوني قوية طوال الوقت.
+    من حقكِ أن تتعبي، وأن ترتاحي، وأن تخطئي، وأن تبدئي من جديد.
+
+    <br><br>
+
+    أريدكِ أن تتذكري دائماً أن قيمتكِ لا تتحدد برأي أحد،
+    ولا تتغير بسبب يوم سيئ أو موقف مؤلم.
+    أنتِ تستحقين الاحترام والاهتمام والكلام الطيب،
+    وتستحقين أن تُعاملي بقلب يعرف قيمة وجودكِ.
+
+    <br><br>
+
+    لهذا صنعت لكِ هذا العالم الصغير.
+    وضعت فيه حديقة، ونجوماً، وقصراً، وجزيرة،
+    وأضفت إليه أشياء لطيفة وذكريات ورسائل.
+    ربما هو مجرد موقع على شاشة هاتف،
+    لكنه يحمل فكرة بسيطة جداً:
+    أن أجعل ابتسامتكِ سبباً في صنع شيء جميل.
+
+    <br><br>
+
+    وإذا سألتِني ماذا أتمنى لكِ؟
+    فسأقول: أتمنى لكِ كل ما يجعل قلبكِ مطمئناً.
+    أتمنى أن تلتقي أحلامكِ بالطريق الصحيح،
+    وأن تجدي أشخاصاً يقدّرونكِ كما تستحقين،
+    وأن تبقى في عينيكِ تلك اللمعة التي تجعل للحياة لوناً.
+
+    <br><br>
+
+    لا تجعلي العالم يسرق منكِ لطفكِ،
+    ولا تسمحي للصعوبات أن تطفئ الأشياء الجميلة في داخلكِ.
+    احتفظي بضحكتكِ، بدلالكِ، بأحلامكِ،
+    وبكل التفاصيل الصغيرة التي تجعلكِ رانيا.
+
+    <br><br>
+
+    وفي النهاية، أريد أن أقول لكِ شيئاً واحداً:
+    شكراً لأنكِ أنتِ.
+    شكراً لكل لحظة جميلة ارتبطت باسمكِ،
+    ولكل ابتسامة يمكن أن تكون هذه الكلمات سبباً فيها.
+
+    <br><br>
+
+    أتمنى أن تفتحي هذا العالم يوماً بعد يوم،
+    وأن تجدي فيه دائماً شيئاً يجعلكِ تبتسمين.
+    وإذا لم تستطع الكلمات أن تقول كل شيء،
+    فأتمنى أن يصل إليكِ الشعور الذي كُتبت من أجله.
+
+    <br><br>
+
+    <div style="text-align:center;color:#ffe0a9;font-size:21px">
+      إلى رانيا... بكل الود والمحبة ♡
+    </div>
+    <div style="text-align:center;color:#ffb5d7;margin-top:15px;font-family:'Playfair Display',serif">
+      YOUR WORLD. YOUR STORY. YOUR MAGIC.
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:25px">
+    <img src="Kitty8.png" class="kitty-float" alt="Kitty" onerror="imageError(this)">
+    <p style="color:#ffd5e9">انتهت الرحلة... لكن الحكاية الجميلة مستمرة ♡</p>
+    <button class="action" onclick="goTo(0)">عودي إلى البداية</button>
+  </div>
+</section>
+
+<div class="progress"><span id="progressBar"></span></div>
+
+<details id="diagnostics">
+  <summary>فحص الصور والملفات — للمساعدة إذا لم تظهر الصور</summary>
+  <div id="diagnosticList">جارٍ فحص الملفات...</div>
+</details>
+
+</main>
+
+<footer>
+  <div style="font-family:'Playfair Display',serif;font-size:20px;color:#ffb5d7">RANIA ♡</div>
+  A universe made with love.
+  <br>
+  Every little detail has a story.
+</footer>
+
+</div>
+
+<div id="toast"></div>
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+/* STAR BACKGROUND */
+const starContainer=document.getElementById("stars");
+
+for(let i=0;i<65;i++){
+  const star=document.createElement("span");
+  star.className="star";
+  star.textContent=Math.random()>.5?"✦":"·";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.fontSize=(8+Math.random()*13)+"px";
+  star.style.animationDelay=Math.random()*4+"s";
+  starContainer.appendChild(star);
+}
+
+/* INTRO */
+let entered=false;
+
+function enterWorld(){
+  if(entered)return;
+  entered=true;
+
+  const intro=document.getElementById("intro");
+  intro.style.opacity="0";
+  intro.style.visibility="hidden";
+
+  document.getElementById("app").style.opacity="1";
+
+  const music=document.getElementById("music");
+  music.volume=.35;
+
+  music.play().then(()=>{
+    document.getElementById("musicButton").textContent="♫ إيقاف الموسيقى";
+  }).catch(()=>{
+    document.getElementById("musicButton").textContent="♫ تشغيل الموسيقى";
+  });
+
+  showToast("أهلاً بكِ في عالمكِ يا رانيا ♡");
+}
+
+/* MUSIC */
+let musicPlaying=false;
+
+function toggleMusic(){
+  const music=document.getElementById("music");
+  const button=document.getElementById("musicButton");
+
+  if(music.paused){
+    music.play().then(()=>{
+      musicPlaying=true;
+      button.textContent="♫ إيقاف الموسيقى";
+      showToast("الموسيقى بدأت ♡");
+    }).catch(()=>{
+      showToast("تعذر تشغيل الموسيقى. تأكدي من وجود music.mp3");
+    });
+  }else{
+    music.pause();
+    musicPlaying=false;
+    button.textContent="♫ تشغيل الموسيقى";
+  }
+}
+
+/* NAVIGATION */
+let currentWorld=0;
+
+function goTo(number){
+  document.querySelectorAll(".world").forEach((world,index)=>{
+    world.classList.toggle("active",index===number);
+  });
+
+  document.querySelectorAll("#navigation button").forEach((button,index)=>{
+    button.classList.toggle("active",index===number);
+  });
+
+  currentWorld=number;
+  document.getElementById("progressBar").style.width=((number+1)/12*100)+"%";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* TOAST */
+let toastTimer;
+
+function showToast(message){
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);
+}
+
+/* ROSES */
+const roses=[
+  "🌹 زهرة تقول لكِ: أتمنى أن يكون يومكِ جميلاً.",
+  "🌷 زهرة تحمل أمنية بأن تبتسمي كثيراً.",
+  "🌸 زهرة تذكّركِ بأنكِ تستحقين كل الخير.",
+  "💐 باقة صغيرة من الأمنيات الجميلة لكِ."
+];
+
+let roseIndex=0;
+
+function showRose(){
+  document.getElementById("roseResult").textContent=roses[roseIndex%roses.length];
+  roseIndex++;
+}
+
+/* WISHES */
+const wishes=[
+  "أتمنى أن يتحقق حلم يسكن قلبكِ منذ زمن ✨",
+  "أتمنى أن تجدي السعادة في أبسط تفاصيل يومكِ 🌸",
+  "أتمنى أن يرافقكِ الحظ الجميل أينما ذهبتِ 🌙",
+  "أتمنى ألا ينقص قلبكِ حب ولا راحة ولا طمأنينة 💗",
+  "أتمنى أن يكون القادم أجمل مما تتخيلين 🦋"
+];
+
+function makeWish(){
+  const wish=wishes[Math.floor(Math.random()*wishes.length)];
+  document.getElementById("wishResult").textContent=wish;
+}
+
+/* SECRETS */
+const secrets=[
+  "أول سر: أتمنى أن تبتسمي حتى في الأيام التي لا تكون سهلة.",
+  "ثاني سر: لا تنسي أبداً أنكِ تستحقين الأشياء الجميلة.",
+  "ثالث سر: هذا العالم الصغير صنع ليذكركِ بأنكِ شخص عزيز."
+];
+
+function revealSecret(index){
+  const element=document.getElementById("secret"+index);
+
+  if(element.dataset.opened==="yes"){
+    showToast("لقد اكتشفتِ هذا السر بالفعل 💗");
+    return;
+  }
+
+  element.dataset.opened="yes";
+  element.textContent=secrets[index];
+}
+
+/* GAME */
+const questions=[
+  {
+    question:"ما الشيء الذي أتمنى لكِ دائماً؟",
+    answers:["السعادة وراحة البال","أيام مليئة بالقلق","أن تتوقفي عن أحلامكِ"],
+    correct:0,
+    success:"بالضبط! أتمنى لكِ السعادة وراحة البال دائماً 💗"
+  },
+  {
+    question:"ما الذي تستحقينه في كل يوم؟",
+    answers:["الكلام القاسي","الاحترام والاهتمام","أن تنسي أحلامكِ"],
+    correct:1,
+    success:"صحيح! أنتِ تستحقين الاحترام والاهتمام 🌷"
+  },
+  {
+    question:"ما الأمنية التي أختارها لكِ؟",
+    answers:["أن تكون أيامكِ أجمل","أن تتوقفي عن الابتسام","أن تفقدي الأمل"],
+    correct:0,
+    success:"إجابة جميلة! أتمنى لكِ أياماً أجمل من كل توقعاتكِ ✨"
+  }
+];
+
+let questionIndex=0;
+
+function renderQuestion(){
+  const question=questions[questionIndex];
+
+  document.getElementById("questionText").textContent=question.question;
+  document.getElementById("gameResult").textContent="";
+
+  const answers=document.getElementById("answers");
+  answers.innerHTML="";
+
+  question.answers.forEach((answer,index)=>{
+    const button=document.createElement("button");
+    button.textContent=answer;
+    button.onclick=()=>answerGame(index);
+    answers.appendChild(button);
+  });
+}
+
+function answerGame(index){
+  const question=questions[questionIndex];
+
+  if(index===question.correct){
+    document.getElementById("gameResult").textContent=question.success;
+  }else{
+    document.getElementById("gameResult").textContent="حاولي مرة أخرى، لا توجد إجابة سيئة هنا ♡";
+  }
+}
+
+function nextQuestion(){
+  questionIndex=(questionIndex+1)%questions.length;
+  renderQuestion();
+}
+
+renderQuestion();
+
+/* SURPRISE */
+function openSurprise(){
+  const surprise=document.getElementById("surpriseResult");
+
+  surprise.innerHTML=
+    "🎀 مفاجأتكِ هي هذه الرسالة: <br><br>"+
+    "لا تنتظري مناسبة لتفرحي، ولا تنتظري يوماً مثالياً لتبتسمي. "+
+    "اصنعي لنفسكِ لحظات جميلة، وامنحي قلبكِ ما يستحقه من لطف. "+
+    "<br><br>أنتِ تستحقين يوماً جميلاً يا رانيا. 💗";
+
+  showToast("تم فتح مفاجأتكِ!");
+}
+
+/* IMAGE ERROR HANDLING */
+function imageError(img){
+  img.style.display="none";
+
+  const parent=img.parentElement;
+
+  if(parent && !parent.querySelector(".image-error")){
+    const message=document.createElement("div");
+    message.className="image-error";
+    message.textContent="تعذر تحميل الصورة — تحققي من اسم الملف";
+    message.style.cssText=
+      "color:#ffd5e9;font-size:11px;text-align:center;padding:12px;line-height:2";
+    parent.appendChild(message);
+  }
+}
+
+/* FILE DIAGNOSTICS */
+const assetFiles=[
+  "cover.JPEG",
+  "forest.JPEG",
+  "library.JPEG",
+  "island.JPEG",
+  "stars.JPEG",
+  "castle.JPEG",
+  "memory1.jpg",
+  "memory2.jpg",
+  "memory3.jpg",
+  "memory4.jpg",
+  "Kitty1.png",
+  "Kitty2.png",
+  "Kitty3.png",
+  "Kitty4.png",
+  "Kitty5.png",
+  "Kitty6.png",
+  "Kitty7.png",
+  "Kitty8.png",
+  "music.mp3"
+];
+
+async function checkAssets(){
+  const list=document.getElementById("diagnosticList");
+  list.innerHTML="";
+
+  for(const file of assetFiles){
+    const row=document.createElement("div");
+    row.className="diagnostic-item";
+    row.textContent="⏳ "+file;
+    list.appendChild(row);
+
+    const audioFile=file==="music.mp3";
+
+    try{
+      const response=await fetch(encodeURI(file),{method:"HEAD",cache:"no-store"});
+
+      if(response.ok){
+        row.textContent="✅ "+file+" — موجود";
+        row.style.color="#a9f5cb";
+      }else{
+        row.textContent="❌ "+file+" — لم يتم العثور عليه ("+response.status+")";
+        row.style.color="#ffaaaa";
+      }
+    }catch(error){
+      row.textContent="⚠️ "+file+" — تعذر فحص الملف";
+      row.style.color="#ffe0a9";
+    }
+  }
+}
+
+checkAssets();
+
+/* STARTUP */
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    // لا نقوم بإيقاف الموسيقى تلقائياً.
+  }
+});
+</script>
+
+</body>
+</html>
